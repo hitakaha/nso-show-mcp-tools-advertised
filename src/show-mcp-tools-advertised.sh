@@ -18,8 +18,11 @@ REPORT+="Advertised MCP Tools (Detailed View)"$'\n'
 REPORT+="--------------------------------------------------------------------------------"$'\n'
 
 # Safely load names and descriptions into arrays using null-delimited safety from jq
-mapfile -t tool_names < <(echo "$response" | jq -r '.result.tools[].name')
-mapfile -t tool_descs < <(echo "$response" | jq -r '.result.tools[].description')
+# mapfile -t tool_names < <(echo "$response" | jq -r '.result.tools[].name')
+# mapfile -t tool_descs < <(echo "$response" | jq -r '.result.tools[].description')
+# modified above two lines
+mapfile -d '' -t tool_names < <(echo "$response" | jq -j '.result.tools[] | .name + "\u0000"')
+mapfile -d '' -t tool_descs < <(echo "$response" | jq -j '.result.tools[] | (.description // "") + "\u0000"')
 
 # Loop through based on the exact index count
 for ((i=0; i<tool_count; i++)); do
