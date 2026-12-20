@@ -35,8 +35,8 @@ install:
 	else \
 		src_script="show-mcp-tools-advertised.sh"; \
 	fi; \
-	cp -v "$$src_script" "$(NCS_DIR)/bin/"; \
-	chmod +x "$(NCS_DIR)/bin/$$src_script"
+	cp -v "$$src_script" "$(NCS_DIR)/bin/show-mcp-tools-advertised.sh"; \
+	chmod +x "$(NCS_DIR)/bin/show-mcp-tools-advertised.sh"
 
 clean:
 	rm -rf $(DIRS)
