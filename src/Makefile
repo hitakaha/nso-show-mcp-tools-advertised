@@ -28,9 +28,17 @@ $(DIRS):
 		-c -o $@ $<
 
 install:
-	cp show-mcp-tools-advertised.sh $(NCS_DIR)/bin/
-	chmod +x $(NCS_DIR)/bin/show-mcp-tools-advertised.sh
+	@vsn_out=$$(ncs --status | grep vsn); \
+	echo "$$vsn_out"; \
+	if echo "$$vsn_out" | grep -q "6\.8"; then \
+		src_script="show-mcp-tools-advertised-6.8.sh"; \
+	else \
+		src_script="show-mcp-tools-advertised.sh"; \
+	fi; \
+	cp -v "$$src_script" "$(NCS_DIR)/bin/"; \
+	chmod +x "$(NCS_DIR)/bin/$$src_script"
 
 clean:
 	rm -rf $(DIRS)
 .PHONY: clean
+
